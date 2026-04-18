@@ -1,0 +1,222 @@
+/* ================================================================
+ * animations.css — Reveal, reveal patterns
+ * ================================================================ */
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 800ms var(--ease-emphasis),
+              transform 800ms var(--ease-emphasis);
+  will-change: opacity, transform;
+}
+
+.reveal.in-view {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.reveal-delay-1 { transition-delay: 80ms; }
+.reveal-delay-2 { transition-delay: 160ms; }
+.reveal-delay-3 { transition-delay: 240ms; }
+.reveal-delay-4 { transition-delay: 320ms; }
+
+/* Chapter auto reveal selectors */
+.chapter .chapter-head,
+.chapter .chapter-lead,
+.chapter .chapter-body,
+.chapter .quote-card,
+.chapter .concept-card,
+.chapter .aside-card,
+.chapter .scoop-card,
+.chapter .mystery-card,
+.chapter .fact-block,
+.chapter .version-timeline,
+.chapter .agi-gauge,
+.chapter .takeoff-diagram,
+.chapter .arch-pillars,
+.chapter .horizon-scale,
+.chapter .capability-cards,
+.chapter .market-card,
+.chapter .calendar-wrap,
+.chapter .interpret-split,
+.chapter .naming-battle,
+.chapter .sora-schedule,
+.chapter .sora-cost-shock,
+.chapter .superapp-diagram,
+.chapter .flow-example,
+.chapter .rival-cards,
+.chapter .bench-table-wrap,
+.chapter .skeptic-card,
+.chapter .early-tester-card,
+.chapter .pricing-current,
+.chapter .pricing-forecast,
+.chapter .biz-stats,
+.chapter .biz-structure,
+.chapter .signals,
+.chapter .conclusion-sum,
+.chapter .conclusion-pillars,
+.chapter .conclusion-final,
+.chapter .final-statement,
+.chapter .conclusion-credit {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 700ms var(--ease-emphasis),
+              transform 700ms var(--ease-emphasis);
+}
+
+.chapter.in-view .chapter-head,
+.chapter.in-view .chapter-lead,
+.chapter.in-view .chapter-body,
+.chapter.in-view .quote-card,
+.chapter.in-view .concept-card,
+.chapter.in-view .aside-card,
+.chapter.in-view .scoop-card,
+.chapter.in-view .mystery-card,
+.chapter.in-view .fact-block,
+.chapter.in-view .version-timeline,
+.chapter.in-view .agi-gauge,
+.chapter.in-view .takeoff-diagram,
+.chapter.in-view .arch-pillars,
+.chapter.in-view .horizon-scale,
+.chapter.in-view .capability-cards,
+.chapter.in-view .market-card,
+.chapter.in-view .calendar-wrap,
+.chapter.in-view .interpret-split,
+.chapter.in-view .naming-battle,
+.chapter.in-view .sora-schedule,
+.chapter.in-view .sora-cost-shock,
+.chapter.in-view .superapp-diagram,
+.chapter.in-view .flow-example,
+.chapter.in-view .rival-cards,
+.chapter.in-view .bench-table-wrap,
+.chapter.in-view .skeptic-card,
+.chapter.in-view .early-tester-card,
+.chapter.in-view .pricing-current,
+.chapter.in-view .pricing-forecast,
+.chapter.in-view .biz-stats,
+.chapter.in-view .biz-structure,
+.chapter.in-view .signals,
+.chapter.in-view .conclusion-sum,
+.chapter.in-view .conclusion-pillars,
+.chapter.in-view .conclusion-final,
+.chapter.in-view .final-statement,
+.chapter.in-view .conclusion-credit {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Staggered delays via direct child order */
+.chapter.in-view > *:nth-child(1) { transition-delay: 0ms; }
+.chapter.in-view > *:nth-child(2) { transition-delay: 60ms; }
+.chapter.in-view > *:nth-child(3) { transition-delay: 120ms; }
+.chapter.in-view > *:nth-child(4) { transition-delay: 180ms; }
+.chapter.in-view > *:nth-child(5) { transition-delay: 240ms; }
+.chapter.in-view > *:nth-child(6) { transition-delay: 300ms; }
+.chapter.in-view > *:nth-child(7) { transition-delay: 360ms; }
+.chapter.in-view > *:nth-child(8) { transition-delay: 420ms; }
+
+/* Loading screen */
+.loading-screen {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-loading);
+  background: var(--bg-deep);
+  display: grid;
+  place-items: center;
+  transition: opacity 600ms var(--ease-out), visibility 0s linear 600ms;
+}
+
+.loading-screen.done {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.loading-inner {
+  width: 280px;
+  max-width: calc(100vw - 40px);
+  text-align: center;
+}
+
+.loading-logo {
+  font-family: var(--font-display);
+  font-size: 38px;
+  font-weight: 900;
+  letter-spacing: 0.18em;
+  background: var(--grad-spud);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+}
+
+.loading-logo-bracket {
+  -webkit-text-fill-color: var(--text-3);
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.loading-subtitle {
+  font-family: var(--font-jp);
+  font-size: 12px;
+  color: var(--text-3);
+  letter-spacing: 0.12em;
+  margin-bottom: 24px;
+}
+
+.loading-bar {
+  height: 2px;
+  background: rgba(255,255,255,0.06);
+  border-radius: 1px;
+  overflow: hidden;
+  margin-bottom: 10px;
+}
+
+.loading-bar-fill {
+  height: 100%;
+  width: 0;
+  background: var(--grad-spud);
+  border-radius: 1px;
+  box-shadow: 0 0 10px var(--accent-primary);
+  transition: width 180ms linear;
+}
+
+.loading-meta {
+  display: flex;
+  justify-content: space-between;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.1em;
+  margin-bottom: 18px;
+}
+
+.loading-lines {
+  text-align: left;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  line-height: 1.7;
+  color: var(--text-3);
+}
+
+.loading-line {
+  opacity: 0;
+  animation: loadLine 400ms var(--ease-out) both;
+}
+.loading-line:nth-child(1) { animation-delay: 200ms; }
+.loading-line:nth-child(2) { animation-delay: 500ms; }
+.loading-line:nth-child(3) { animation-delay: 800ms; }
+.loading-line:nth-child(4) { animation-delay: 1100ms; }
+
+.loading-line .ok {
+  color: var(--accent-green-2);
+  font-weight: 700;
+}
+
+@keyframes loadLine {
+  0%   { opacity: 0; transform: translateX(-4px); }
+  100% { opacity: 1; transform: translateX(0); }
+}

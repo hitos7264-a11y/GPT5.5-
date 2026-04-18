@@ -1,0 +1,210 @@
+/* ================================================================
+ * spud.css — AGI gauge, takeoff diagram
+ * ================================================================ */
+
+/* AGI gauge */
+.agi-gauge {
+  margin: 24px 0;
+  padding: 22px 18px 18px;
+  background:
+    radial-gradient(ellipse at bottom, rgba(140,123,255,0.12), transparent 70%),
+    var(--bg-1);
+  border: 1px solid var(--border-2);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.agi-gauge-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  color: var(--text-3);
+  font-weight: 700;
+  margin-bottom: 16px;
+  text-transform: uppercase;
+}
+
+.agi-gauge-bar {
+  position: relative;
+  height: 26px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  margin-bottom: 30px;
+}
+
+.agi-gauge-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 0%;
+  background: var(--grad-spud);
+  border-radius: var(--r-pill);
+  transition: width 2.4s var(--ease-emphasis);
+  box-shadow: 0 0 14px rgba(140,123,255,0.7);
+  overflow: hidden;
+}
+
+.agi-gauge-fill::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(255,255,255,0.14),
+    rgba(255,255,255,0.14) 6px,
+    transparent 6px,
+    transparent 14px
+  );
+  animation: stripe-slide 1.6s linear infinite;
+  opacity: 0.5;
+}
+
+@keyframes stripe-slide {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(20px); }
+}
+
+.agi-gauge-markers {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.agi-gauge-markers span {
+  position: absolute;
+  top: 100%;
+  margin-top: 6px;
+  transform: translateX(-50%);
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+}
+
+.agi-gauge-markers span.mark-low {
+  color: var(--spud-2);
+  font-weight: 700;
+}
+.agi-gauge-markers span.mark-high {
+  color: var(--accent-magenta);
+  font-weight: 700;
+}
+
+.agi-gauge-markers span::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: 100%;
+  width: 1px;
+  height: 6px;
+  background: var(--border-2);
+  transform: translateX(-50%);
+  margin-bottom: 2px;
+}
+
+.agi-gauge-value {
+  font-family: var(--font-display);
+  font-size: 56px;
+  font-weight: 900;
+  line-height: 1;
+  color: var(--text-0);
+  letter-spacing: -0.04em;
+  background: var(--grad-spud);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.agi-gauge-note {
+  margin-top: 6px;
+  font-size: 12px;
+  text-align: center;
+  color: var(--text-3);
+  letter-spacing: 0.02em;
+}
+
+/* Takeoff diagram */
+.takeoff-diagram {
+  margin: 28px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 10px;
+}
+
+.takeoff-stage {
+  position: relative;
+  padding: 18px 18px 16px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  overflow: hidden;
+}
+
+.takeoff-stage::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+
+.takeoff-stage-1::before { background: var(--accent-primary); }
+.takeoff-stage-2::before { background: var(--spud); }
+.takeoff-stage-3::before { background: var(--accent-magenta); }
+
+.takeoff-stage-1 {
+  background: linear-gradient(135deg, rgba(124,156,255,0.1), var(--bg-1));
+}
+.takeoff-stage-2 {
+  background: linear-gradient(135deg, rgba(140,123,255,0.12), var(--bg-1));
+  border-color: rgba(140,123,255,0.25);
+}
+.takeoff-stage-3 {
+  background: linear-gradient(135deg, rgba(255,111,216,0.12), var(--bg-1));
+  border-color: rgba(255,111,216,0.25);
+}
+
+.takeoff-stage-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  color: var(--text-3);
+  font-weight: 700;
+  margin-bottom: 4px;
+}
+
+.takeoff-stage-1 .takeoff-stage-label { color: var(--accent-primary); }
+.takeoff-stage-2 .takeoff-stage-label { color: var(--spud-2); }
+.takeoff-stage-3 .takeoff-stage-label { color: var(--accent-magenta); }
+
+.takeoff-stage-name {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 800;
+  color: var(--text-0);
+  letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+
+.takeoff-stage-desc {
+  font-size: 12.5px;
+  line-height: 1.65;
+  color: var(--text-2);
+}
+
+.takeoff-arrow {
+  align-self: center;
+  color: var(--text-3);
+  font-size: 14px;
+  line-height: 1;
+  animation: arrow-bounce 1.8s ease-in-out infinite;
+}
+
+@keyframes arrow-bounce {
+  0%,100% { transform: translateY(0); opacity: 0.5; }
+  50%     { transform: translateY(4px); opacity: 1; }
+}
