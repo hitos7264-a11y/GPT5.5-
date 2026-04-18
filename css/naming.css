@@ -1,0 +1,178 @@
+/* ================================================================
+ * naming.css — Naming battle (5.5 vs 6)
+ * ================================================================ */
+
+.naming-battle {
+  margin: 28px 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 14px;
+  position: relative;
+}
+
+.naming-side {
+  padding: 22px 18px;
+  border-radius: var(--r-lg);
+  border: 1px solid var(--border-1);
+  box-shadow: var(--sh-md);
+  position: relative;
+  overflow: hidden;
+}
+
+.naming-side-55 {
+  background:
+    radial-gradient(ellipse at top left, rgba(111,255,173,0.15), transparent 60%),
+    var(--bg-1);
+  border-color: rgba(111,255,173,0.3);
+}
+
+.naming-side-6 {
+  background:
+    radial-gradient(ellipse at top right, rgba(255,111,216,0.18), transparent 60%),
+    var(--bg-1);
+  border-color: rgba(255,111,216,0.3);
+}
+
+.naming-label {
+  font-family: var(--font-display);
+  font-size: 10px;
+  letter-spacing: 0.22em;
+  font-weight: 700;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.naming-side-55 .naming-label { color: var(--accent-green-2); }
+.naming-side-6  .naming-label { color: var(--accent-magenta); }
+
+.naming-ver {
+  font-family: var(--font-display);
+  font-size: 48px;
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  margin-bottom: 6px;
+}
+
+.naming-side-55 .naming-ver {
+  background: linear-gradient(135deg, #6fffad, #3ccff5);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.naming-side-6 .naming-ver {
+  background: linear-gradient(135deg, #ff6fd8, #8c7bff);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.naming-msg {
+  font-size: 13px;
+  color: var(--text-2);
+  letter-spacing: 0.02em;
+  margin-bottom: 14px;
+  font-weight: 500;
+}
+
+.naming-points {
+  margin: 14px 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.naming-points li {
+  padding-left: 20px;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--text-1);
+  position: relative;
+}
+
+.naming-points li::before {
+  content: "";
+  position: absolute;
+  left: 6px; top: 8px;
+  width: 6px; height: 6px;
+  border-radius: 50%;
+}
+
+.naming-side-55 .naming-points li::before { background: var(--accent-green-2); }
+.naming-side-6  .naming-points li::before { background: var(--accent-magenta); }
+
+.naming-vs {
+  align-self: center;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 900;
+  color: var(--text-3);
+  background: var(--bg-2);
+  border: 1px solid var(--border-2);
+  border-radius: 50%;
+  letter-spacing: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.naming-vs::before,
+.naming-vs::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  width: 1px;
+  height: 14px;
+  background: var(--border-2);
+}
+.naming-vs::before { bottom: 100%; }
+.naming-vs::after  { top: 100%; }
+
+.naming-prob {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-1);
+}
+
+.naming-prob-label {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  letter-spacing: 0.04em;
+  margin-bottom: 6px;
+}
+
+.naming-prob-bar {
+  height: 8px;
+  background: rgba(255,255,255,0.05);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+  margin-bottom: 6px;
+}
+
+.naming-prob-fill {
+  height: 100%;
+  border-radius: var(--r-pill);
+  width: 0;
+  transition: width 1.4s var(--ease-emphasis);
+}
+
+.naming-side-55 .naming-prob-fill {
+  background: linear-gradient(90deg, #6fffad, #3ccff5);
+}
+
+.naming-side-6 .naming-prob-fill {
+  background: linear-gradient(90deg, #ff6fd8, #8c7bff);
+}
+
+.naming-prob-note {
+  font-size: 10.5px;
+  color: var(--text-3);
+  font-style: italic;
+}

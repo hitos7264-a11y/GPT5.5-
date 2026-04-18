@@ -1,0 +1,269 @@
+/* ================================================================
+ * release.css — Market card, calendar, interpretation split
+ * ================================================================ */
+
+/* Market card */
+.market-card {
+  margin: 24px 0;
+  padding: 20px 18px;
+  background:
+    radial-gradient(ellipse at top, rgba(111,255,173,0.1), transparent 60%),
+    var(--bg-1);
+  border: 1px solid rgba(111,255,173,0.25);
+  border-radius: var(--r-lg);
+  box-shadow: var(--sh-sm);
+}
+
+.market-card-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  padding-bottom: 12px;
+  margin-bottom: 14px;
+  border-bottom: 1px dashed var(--border-1);
+}
+
+.market-card-title {
+  font-family: var(--font-display);
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--text-0);
+  letter-spacing: 0.02em;
+}
+
+.market-card-sub {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  color: var(--accent-green-2);
+  letter-spacing: 0.05em;
+}
+
+.market-row {
+  display: grid;
+  grid-template-columns: 96px 1fr;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 10px;
+}
+
+.market-row-date {
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  font-weight: 600;
+}
+
+.market-row-bar {
+  position: relative;
+  height: 22px;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-pill);
+  overflow: hidden;
+}
+
+.market-row-fill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--accent-green-2), var(--accent-cyan));
+  border-radius: var(--r-pill);
+  width: 0%;
+  transition: width 1.6s var(--ease-emphasis);
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding-right: 10px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 700;
+  color: #000;
+  letter-spacing: 0.02em;
+  box-shadow: 0 0 12px rgba(111,255,173,0.4);
+}
+
+.market-card-foot {
+  margin-top: 14px;
+  padding: 12px 14px;
+  background: rgba(111,255,173,0.07);
+  border-left: 2px solid var(--accent-green-2);
+  border-radius: 0 var(--r-sm) var(--r-sm) 0;
+  font-size: 12px;
+  line-height: 1.7;
+  color: var(--text-1);
+}
+
+/* ============================================================
+ * Calendar
+ * ============================================================ */
+.calendar-wrap {
+  margin: 28px 0;
+  padding: 18px 14px 16px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+}
+
+.calendar-title {
+  font-family: var(--font-display);
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: var(--text-0);
+  margin-bottom: 10px;
+  text-align: center;
+}
+
+.calendar-dow {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+  margin-bottom: 4px;
+}
+
+.calendar-dow span {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-3);
+  text-align: center;
+  padding: 6px 0;
+}
+
+.calendar-dow span:first-child { color: var(--accent-red); }
+.calendar-dow span:last-child  { color: var(--accent-primary); }
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 2px;
+}
+
+.calendar-cell {
+  aspect-ratio: 1 / 1;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-mono);
+  font-size: 12px;
+  color: var(--text-2);
+  border-radius: var(--r-xs);
+  position: relative;
+  background: rgba(255,255,255,0.02);
+  border: 1px solid transparent;
+  min-height: 32px;
+}
+
+.calendar-cell.empty {
+  background: transparent;
+}
+
+.calendar-cell.sat { color: var(--accent-primary); }
+.calendar-cell.sun { color: var(--accent-red); }
+
+.calendar-cell.window {
+  background: linear-gradient(135deg, rgba(140,123,255,0.2), rgba(255,111,216,0.15));
+  border-color: rgba(140,123,255,0.4);
+  color: var(--text-0);
+  font-weight: 700;
+}
+
+.calendar-cell.today {
+  background: var(--grad-spud);
+  color: #fff;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px rgba(10,11,20,1), 0 0 0 3px var(--accent-primary), 0 0 16px rgba(124,156,255,0.6);
+  z-index: 1;
+}
+
+.calendar-cell.event::after {
+  content: "";
+  position: absolute;
+  bottom: 3px; left: 50%;
+  transform: translateX(-50%);
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--accent-amber);
+}
+
+.calendar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 14px;
+  justify-content: center;
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px dashed var(--border-1);
+}
+
+.calendar-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  color: var(--text-2);
+}
+
+.calendar-legend-item .chip {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border-radius: 3px;
+  border: 0;
+}
+
+.chip-today  { background: var(--grad-spud); }
+.chip-window { background: linear-gradient(135deg, rgba(140,123,255,0.5), rgba(255,111,216,0.4)); border: 1px solid rgba(140,123,255,0.6) !important; }
+.chip-event  { background: var(--accent-amber); }
+
+/* ============================================================
+ * Interpretation split
+ * ============================================================ */
+.interpret-split {
+  margin: 24px 0;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.interpret-card {
+  padding: 18px 16px;
+  background: var(--bg-1);
+  border: 1px solid var(--border-1);
+  border-radius: var(--r-lg);
+  position: relative;
+  overflow: hidden;
+}
+
+.interpret-card-a {
+  border-left: 3px solid var(--accent-amber);
+  background: linear-gradient(135deg, rgba(255,203,107,0.08), var(--bg-1));
+}
+
+.interpret-card-b {
+  border-left: 3px solid var(--spud);
+  background: linear-gradient(135deg, rgba(140,123,255,0.1), var(--bg-1));
+}
+
+.interpret-card-tag {
+  font-family: var(--font-display);
+  font-size: 9.5px;
+  letter-spacing: 0.2em;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.interpret-card-a .interpret-card-tag { color: var(--accent-amber); }
+.interpret-card-b .interpret-card-tag { color: var(--spud-2); }
+
+.interpret-card-title {
+  font-size: 16px;
+  font-weight: 800;
+  color: var(--text-0);
+  letter-spacing: -0.01em;
+  margin-bottom: 8px;
+}
+
+.interpret-card p {
+  font-size: 12.5px;
+  line-height: 1.75;
+  color: var(--text-1);
+}
